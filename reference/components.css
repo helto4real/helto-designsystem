@@ -1,0 +1,422 @@
+/* =========================================================================
+   Helto Design System — Component Library
+   =========================================================================
+   Built entirely on reference/tokens.css. Import or concatenate AFTER tokens.
+   Class prefix: `helto-`. Every component is a copy-paste recipe; adapt class
+   names to your repo's convention but keep the token references and the
+   structural rules (gradients, gold-active, blue-focus, radii) intact.
+   ========================================================================= */
+
+/* ---- Root / container ------------------------------------------------- */
+/* Put this on the outermost element of any node, panel, or window. */
+.helto-root {
+  box-sizing: border-box;
+  color: var(--helto-text);
+  font: var(--helto-font-size) / var(--helto-line) var(--helto-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.helto-root *,
+.helto-root *::before,
+.helto-root *::after { box-sizing: border-box; }
+
+/* ---- Panel ------------------------------------------------------------ */
+.helto-panel {
+  background: var(--helto-surface);
+  border: 1px solid var(--helto-border);
+  border-radius: var(--helto-radius);
+  box-shadow: var(--helto-shadow);
+  padding: 9px;
+}
+
+/* Deep inset region (viewport / grid / canvas backdrop). */
+.helto-inset {
+  background: var(--helto-bg);
+  border: 1px solid var(--helto-border);
+  border-radius: var(--helto-radius);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+/* ---- Toolbar ---------------------------------------------------------- */
+.helto-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px;
+  border-radius: var(--helto-radius);
+  background: linear-gradient(180deg, var(--helto-surface-2), var(--helto-surface));
+  box-shadow: inset 0 0 0 1px var(--helto-border);
+}
+.helto-toolbar-spacer {
+  width: 1px;
+  height: 18px;
+  margin: 0 5px;
+  background: var(--helto-border-strong);
+  opacity: 0.7;
+  flex: 0 0 auto;
+}
+
+/* ---- Buttons ---------------------------------------------------------- */
+/* Default: raised gradient. Hover lifts a step lighter. */
+.helto-button {
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--helto-border-strong);
+  border-radius: var(--helto-radius-sm);
+  background: linear-gradient(180deg, var(--helto-surface-3), var(--helto-surface-2));
+  color: var(--helto-text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--helto-transition), border-color var(--helto-transition),
+              color var(--helto-transition), box-shadow var(--helto-transition),
+              transform 0.03s ease;
+}
+.helto-button:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--helto-surface-hover), var(--helto-surface-3));
+  border-color: var(--helto-border-hover);
+  color: #fff;
+}
+.helto-button:active:not(:disabled) { transform: translateY(1px); }
+.helto-button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Icon-only button (square). */
+.helto-button.is-icon { width: 28px; min-width: 28px; padding: 0; }
+
+/* Active / toggled-on state = GOLD (never blue). */
+.helto-button.is-active {
+  border-color: var(--helto-accent-border);
+  background: linear-gradient(180deg, #4f4322, #3c3318);
+  color: var(--helto-accent-strong);
+  box-shadow: inset 0 0 0 1px rgba(241, 199, 92, 0.18);
+}
+.helto-button.is-active:hover:not(:disabled) {
+  background: linear-gradient(180deg, #5b4d27, #46391b);
+  color: #fff3cf;
+}
+
+/* Affirmative / primary action — uses the gold treatment (NOT a solid fill,
+   NOT blue). Blue is reserved for focus only. */
+.helto-button.is-primary {
+  border-color: var(--helto-accent-border);
+  background: linear-gradient(180deg, #4f4322, #3c3318);
+  color: var(--helto-accent-strong);
+}
+.helto-button.is-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #5b4d27, #46391b);
+  color: #fff3cf;
+}
+
+/* Destructive action. */
+.helto-button.is-danger {
+  border-color: var(--helto-danger-border);
+  background: linear-gradient(180deg, #5a2330, #471b25);
+  color: #ffd6dc;
+}
+.helto-button.is-danger:hover:not(:disabled) {
+  border-color: #d0505f;
+  background: linear-gradient(180deg, #6e2937, #57212c);
+  color: #fff3f5;
+}
+
+/* Focus ring is identical for every interactive element. */
+.helto-button:focus-visible,
+.helto-field:focus,
+.helto-number:focus,
+.helto-select:focus,
+.helto-search:focus,
+.helto-textarea:focus {
+  outline: none;
+  border-color: var(--helto-focus);
+  box-shadow: var(--helto-focus-ring);
+}
+
+/* Inline SVG icons: 1.8 stroke, no fill, round caps. */
+.helto-icon { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; }
+.helto-icon svg {
+  width: 16px; height: 16px;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---- Text inputs ------------------------------------------------------ */
+.helto-field,
+.helto-number,
+.helto-search {
+  height: 26px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  border: 1px solid var(--helto-border-strong);
+  border-radius: var(--helto-radius-sm);
+  background: var(--helto-surface-2);
+  color: var(--helto-text);
+  font: inherit;
+  transition: border-color var(--helto-transition), box-shadow var(--helto-transition);
+}
+.helto-number { width: 64px; font-variant-numeric: tabular-nums; }
+.helto-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid var(--helto-border-strong);
+  border-radius: var(--helto-radius-sm);
+  background: var(--helto-surface-2);
+  color: var(--helto-text);
+  font: inherit;
+  line-height: var(--helto-line);
+  resize: vertical;
+  transition: border-color var(--helto-transition), box-shadow var(--helto-transition);
+}
+.helto-textarea.is-mono { font-family: var(--helto-font-mono); }
+.helto-field::placeholder,
+.helto-textarea::placeholder { color: var(--helto-text-faint); }
+
+/* Select. */
+.helto-select {
+  height: 24px;
+  min-width: 72px;
+  padding: 0 8px;
+  border: 1px solid var(--helto-border-strong);
+  border-radius: var(--helto-radius-sm);
+  background: var(--helto-surface-2);
+  color: var(--helto-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---- Menu / dropdown -------------------------------------------------- */
+.helto-menu-list,
+.helto-context-menu {
+  min-width: 132px;
+  padding: 5px;
+  border: 1px solid var(--helto-border-strong);
+  border-radius: var(--helto-radius);
+  background: var(--helto-surface);
+  box-shadow: var(--helto-shadow-pop);
+  animation: helto-pop 0.15s var(--helto-ease-spring);
+}
+.helto-menu-item,
+.helto-context-menu-item {
+  width: 100%;
+  height: 24px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: var(--helto-radius-sm);
+  background: transparent;
+  color: var(--helto-text);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.helto-menu-item:hover,
+.helto-menu-item.is-active,
+.helto-context-menu-item:hover {
+  background: var(--helto-surface-hover);
+  color: #fff;
+}
+/* Active item is marked with a GOLD inset bar, not a blue fill. */
+.helto-menu-item.is-active { box-shadow: inset 2px 0 0 var(--helto-accent); }
+@keyframes helto-pop {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Range slider ----------------------------------------------------- */
+.helto-range {
+  -webkit-appearance: none; appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--helto-border-strong);
+  outline: none;
+  accent-color: var(--helto-accent);
+}
+.helto-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--helto-accent);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.helto-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: var(--helto-shadow-glow);
+}
+
+/* ---- Toggle switch ---------------------------------------------------- */
+.helto-switch { position: relative; display: inline-block; width: 36px; height: 20px; }
+.helto-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.helto-switch-slider {
+  position: absolute; inset: 0;
+  border-radius: 20px;
+  background: var(--helto-surface-2);
+  border: 1px solid var(--helto-border-strong);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+.helto-switch-slider::before {
+  content: "";
+  position: absolute; left: 3px; bottom: 3px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--helto-text-dim);
+  transition: 0.25s ease;
+}
+/* Checked = GOLD. */
+.helto-switch input:checked + .helto-switch-slider {
+  background: var(--helto-accent-bg);
+  border-color: var(--helto-accent-border);
+}
+.helto-switch input:checked + .helto-switch-slider::before {
+  transform: translateX(16px);
+  background: var(--helto-accent);
+}
+
+/* ---- Pills / status badges ------------------------------------------- */
+.helto-pill {
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid var(--helto-border-strong);
+  border-radius: 999px;
+  background: var(--helto-surface-2);
+  color: #cfd7e5;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.helto-pill.is-ok   { border-color: #436854; background: #173024; color: var(--helto-ok); }
+.helto-pill.is-warn { border-color: #7a5e28; background: #332711; color: var(--helto-warn); }
+.helto-pill.is-info { border-color: #355f8f; background: #14273d; color: var(--helto-info); }
+.helto-pill.is-blocked { border-color: var(--helto-danger-border); background: #3a1720; color: #ffd6dc; }
+
+/* ---- Modal / overlay -------------------------------------------------- */
+.helto-overlay {
+  position: fixed; inset: 0;
+  z-index: 10000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px;
+  background: rgba(6, 9, 15, 0.72);
+  backdrop-filter: blur(4px);
+  animation: helto-fade 0.2s ease;
+}
+@keyframes helto-fade { from { opacity: 0; } to { opacity: 1; } }
+.helto-modal {
+  display: flex; flex-direction: column;
+  width: min(560px, 92vw);
+  max-height: 86vh;
+  overflow: hidden;
+  border: 1px solid var(--helto-border-strong);
+  border-radius: var(--helto-radius-lg);
+  background: linear-gradient(135deg, rgba(27, 35, 51, 0.92), rgba(13, 19, 32, 0.96));
+  box-shadow: var(--helto-shadow-pop);
+  backdrop-filter: blur(15px);
+  animation: helto-rise 0.2s var(--helto-ease-spring);
+}
+@keyframes helto-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.helto-modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--helto-border);
+}
+.helto-modal-title { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; color: var(--helto-text); }
+.helto-modal-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.helto-modal-footer {
+  display: flex; justify-content: flex-end; gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--helto-border);
+  background: var(--helto-bg);
+}
+
+/* ---- Section / field labels ------------------------------------------ */
+.helto-label {
+  color: var(--helto-text-faint);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---- Custom scrollbar (thin, on dark) -------------------------------- */
+/* Thumb is the focus blue at low opacity: reads as passive chrome, never
+   competes with GOLD (selection). Brightens on hover. */
+.helto-scroll { scrollbar-width: thin; scrollbar-color: rgba(94, 155, 255, 0.45) transparent; }
+.helto-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.helto-scroll::-webkit-scrollbar-track { background: transparent; }
+.helto-scroll::-webkit-scrollbar-thumb { background: rgba(94, 155, 255, 0.45); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+.helto-scroll::-webkit-scrollbar-thumb:hover { background: rgba(94, 155, 255, 0.7); background-clip: padding-box; }
+
+/* ---- Selection on cards / tiles -------------------------------------- */
+/* Selected = GOLD outline + glow. Hover = subtle stronger border. */
+.helto-tile {
+  border: 2px solid transparent;
+  border-radius: var(--helto-radius);
+  background: #0a0e16; /* one step below --helto-bg, for media tiles */
+  transition: border-color var(--helto-transition), box-shadow var(--helto-transition), transform var(--helto-transition);
+}
+.helto-tile:hover { border-color: var(--helto-border-strong); }
+.helto-tile.is-selected { border-color: var(--helto-accent); box-shadow: var(--helto-shadow-glow); }
+
+/* =========================================================================
+   PRIVACY / HIDE-MODE  —  see docs/privacy.md. Never remove or weaken these
+   when restyling. Masked content must stay visually unreadable.
+   ========================================================================= */
+
+/* (1) Collapse + blur a region (e.g. a thumbnail grid) while hidden. */
+.helto-hidden-collapsed {
+  opacity: 0 !important;
+  filter: blur(8px) !important;
+  pointer-events: none !important;
+}
+
+/* (2) Mask text inside an input/textarea: transparent glyphs + caret, and a
+   background that EQUALS the field background so nothing shows through.
+   Reveal on hover by restoring color. */
+.helto-text-masked {
+  background: var(--helto-bg) !important;   /* must match the field's own bg */
+  border-color: var(--helto-bg) !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  caret-color: transparent !important;
+  text-shadow: none !important;
+}
+.helto-text-masked::placeholder { color: transparent !important; }
+.helto-text-masked:hover {
+  background: var(--helto-surface-2) !important;
+  border-color: var(--helto-border-strong) !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  caret-color: auto !important;
+}
+
+/* (3) Privacy-mode container: hide media/text until the panel is hovered
+   (peek-to-reveal). Apply `.is-private` on the root. */
+.helto-root.is-private .helto-private img,
+.helto-root.is-private .helto-private-text { opacity: 0; }
+.helto-root.is-private:hover .helto-private img,
+.helto-root.is-private:hover .helto-private-text { opacity: 1; }
+
+/* (4) Hard text mask via color when revealed only on hover (no layout shift). */
+.helto-root.is-private:not(.is-revealed) .helto-private-label {
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+/* (5) Privacy status banner (e.g. "Content hidden"). */
+.helto-privacy-status {
+  padding: 7px 10px;
+  border: 1px solid #7a4f32;
+  border-radius: var(--helto-radius);
+  background: #2b1d18;
+  color: #ffd8c2;
+  box-shadow: var(--helto-shadow-pop);
+}
